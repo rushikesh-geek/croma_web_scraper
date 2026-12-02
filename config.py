@@ -44,4 +44,3 @@ MONGO_COLLECTION_NAME = os.getenv("MONGO_COLLECTION_NAME", "led_tv_products")
 # Output & logging paths
 LOG_DIR = os.getenv("CROMA_LOG_DIR", "logs")
 LOG_FILE = os.path.join(LOG_DIR, "scraper.log")
-DEFAULT_EXPORT_FILE = "sample_output.json"

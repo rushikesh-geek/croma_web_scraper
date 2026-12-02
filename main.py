@@ -75,8 +75,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--export",
         type=str,
-        default=config.DEFAULT_EXPORT_FILE,
-        help=f"Path to export sample JSON output from MongoDB (default: {config.DEFAULT_EXPORT_FILE}).",
+        default=None,
+        help="Optional file path to export JSON records from MongoDB.",
     )
     parser.add_argument(
         "--export-limit",
@@ -114,7 +114,7 @@ def print_summary(
     stats: dict,
     db_name: str,
     collection_name: str,
-    export_path: str,
+    export_path: str | None,
     exported_count: int,
 ) -> None:
     """Print a clean execution summary to the terminal."""
@@ -128,7 +128,8 @@ def print_summary(
     print(f"PDP Enriched       : {catalog_count - pdp_failures}/{catalog_count} (failures: {pdp_failures})")
     print(f"MongoDB Upserts    : {inserted} inserted, {updated} updated, {db_failures} failed")
     print(f"Collection Total   : {stats.get('total_documents', 0)} documents")
-    print(f"Sample Export      : {exported_count} records -> {export_path}")
+    if export_path:
+        print(f"JSON Export        : {exported_count} records -> {export_path}")
     print("-" * 68)
     print("Brand Distribution in MongoDB:")
     for entry in stats.get("brands", []):

@@ -16,10 +16,9 @@ Modular Python scraper for extracting Croma's complete LED TV catalog (`https://
 croma_scraping/
 ├── config.py                              # Catalog endpoints, HTTP settings, MongoDB & path configuration
 ├── scraper.py                             # Croma catalog pagination, product page enrichment, HTML/JSON parsing
-├── storage.py                             # MongoDB client, unique indexes, upsert logic, JSON sample exporter
+├── storage.py                             # MongoDB client, unique indexes, upsert logic, JSON exporter
 ├── main.py                                # CLI entrypoint, logging setup, pipeline orchestration & summary
 ├── requirements.txt                       # Python package dependencies
-├── sample_output.json                     # Sample exported documents from MongoDB (top 15 by ranking)
 ├── croma_led_tv_db.led_tv_products.json   # Full MongoDB collection export (352 LED TV documents)
 └── README.md                              # Setup and execution guide
 ```
@@ -62,8 +61,8 @@ python main.py
 | `--limit N` | `None` (all) | Scrape only the first `N` products from the catalog |
 | `--workers N` | `3` | Number of concurrent worker threads for product detail pages |
 | `--skip-pdp` | `False` | Scrape catalog listings only without visiting individual product pages |
-| `--export PATH` | `sample_output.json` | Output file path for exported MongoDB sample JSON |
-| `--export-limit N` | `15` | Number of documents to write to the sample JSON export |
+| `--export PATH` | `None` | Optional file path to export JSON records from MongoDB |
+| `--export-limit N` | `15` | Number of records to write when `--export` is provided |
 | `--db-name NAME` | `croma_led_tv_db` | Target MongoDB database name |
 | `--collection NAME` | `led_tv_products` | Target MongoDB collection name |
 | `--verbose` | `False` | Show `DEBUG`-level HTTP logs in the terminal |
@@ -97,5 +96,4 @@ Environment variables (`MONGO_URI`, `MONGO_DB_NAME`, `MONGO_COLLECTION_NAME`, `C
 
 ## Output Exports
 
-- Sample exported data (top 15 by catalog ranking): [sample_output.json](sample_output.json)
 - Full MongoDB collection export (`croma_led_tv_db.led_tv_products`): [croma_led_tv_db.led_tv_products.json](croma_led_tv_db.led_tv_products.json)
