@@ -14,15 +14,14 @@ Modular Python scraper for extracting Croma's complete LED TV catalog (`https://
 
 ```text
 croma_scraping/
-├── config.py             # Catalog endpoints, HTTP settings, MongoDB & path configuration
-├── scraper.py            # Croma catalog pagination, product page enrichment, HTML/JSON parsing
-├── storage.py            # MongoDB client, unique indexes, upsert logic, JSON sample exporter
-├── main.py               # CLI entrypoint, logging setup, pipeline orchestration & summary
-├── requirements.txt      # Python package dependencies
-├── sample_output.json    # Sample exported documents from MongoDB (top 15 by ranking)
-├── SCREENSHOTS.md        # Output screenshots documentation
-├── screenshots/          # Captured terminal, MongoDB, and JSON output screenshots
-└── README.md             # Setup and execution guide
+├── config.py                              # Catalog endpoints, HTTP settings, MongoDB & path configuration
+├── scraper.py                             # Croma catalog pagination, product page enrichment, HTML/JSON parsing
+├── storage.py                             # MongoDB client, unique indexes, upsert logic, JSON sample exporter
+├── main.py                                # CLI entrypoint, logging setup, pipeline orchestration & summary
+├── requirements.txt                       # Python package dependencies
+├── sample_output.json                     # Sample exported documents from MongoDB (top 15 by ranking)
+├── croma_led_tv_db.led_tv_products.json   # Full MongoDB collection export (352 LED TV documents)
+└── README.md                              # Setup and execution guide
 ```
 
 ## Prerequisites
@@ -96,7 +95,7 @@ Environment variables (`MONGO_URI`, `MONGO_DB_NAME`, `MONGO_COLLECTION_NAME`, `C
 | `created_at` | `datetime` | UTC timestamp when the document was first inserted |
 | `scraped_at` | `datetime` | UTC timestamp of the latest scrape/upsert |
 
-## Output & Screenshots
+## Output Exports
 
-- Sample exported data: [sample_output.json](sample_output.json)
-- Terminal & MongoDB output screenshots: [SCREENSHOTS.md](SCREENSHOTS.md)
+- Sample exported data (top 15 by catalog ranking): [sample_output.json](sample_output.json)
+- Full MongoDB collection export (`croma_led_tv_db.led_tv_products`): [croma_led_tv_db.led_tv_products.json](croma_led_tv_db.led_tv_products.json)
