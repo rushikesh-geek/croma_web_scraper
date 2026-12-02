@@ -184,9 +184,6 @@ class CromaLEDTVScraper:
                     logger.debug("GET %s -> 200 (%d bytes)", resp.url, len(resp.content))
                     return resp
 
-                if resp.status_code == 404:
-                    resp.raise_for_status()
-
                 if resp.status_code in _RETRYABLE_STATUS_CODES:
                     logger.warning(
                         "Attempt %d/%d for %s returned HTTP %s",
@@ -197,7 +194,10 @@ class CromaLEDTVScraper:
                     )
                     last_exc = requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
                 else:
+                    logger.warning("Non-retryable HTTP %s for %s", resp.status_code, url)
                     resp.raise_for_status()
+            except requests.HTTPError:
+                raise
             except requests.RequestException as exc:
                 logger.warning(
                     "Attempt %d/%d failed for %s: %s",

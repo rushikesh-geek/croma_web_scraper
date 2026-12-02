@@ -13,7 +13,7 @@ Modular Python scraper for extracting Croma's complete LED TV catalog (`https://
 ## Project Structure
 
 ```text
-croma_scraping/
+croma_web_scraper/
 ├── config.py                              # Catalog endpoints, HTTP settings, MongoDB & path configuration
 ├── scraper.py                             # Croma catalog pagination, product page enrichment, HTML/JSON parsing
 ├── storage.py                             # MongoDB client, unique indexes, upsert logic, JSON exporter
